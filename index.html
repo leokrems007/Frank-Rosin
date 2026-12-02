@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frank Rosin – Kulinarik & Welt | Sternekoch & Gastronom</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome für edle Gourmet-Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        anthracite: {
+                            950: '#0b0b0c',
+                            900: '#121214',
+                            800: '#1a1a1e',
+                            700: '#25252b',
+                        },
+                        gold: {
+                            300: '#ebd296',
+                            400: '#d4af37',
+                            500: '#b89426',
+                            600: '#967618',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-anthracite-950 text-stone-200 font-sans antialiased selection:bg-gold-400 selection:text-anthracite-950 overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-anthracite-950/90 backdrop-blur-md border-b border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Markenlogo -->
+                <div class="flex items-center gap-3">
+                    <a href="#top" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-full border border-gold-400/60 flex items-center justify-center bg-anthracite-900 group-hover:border-gold-400 transition-colors">
+                            <span class="font-serif text-gold-400 font-bold text-lg tracking-wider">FR</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-stone-100 block leading-none">FRANK ROSIN</span>
+                            <span class="text-[11px] uppercase tracking-[0.25em] text-gold-400 font-medium">Kulinarik & Welt</span>
+                        </div>
+                    </a>
+                    <!-- VERSTECKTER TRIGGER 1: Kleines unscheinbares Kochmützen-Icon neben dem Logo -->
+                    <button type="button" data-secret-trigger="nav-hat" aria-label="Kulinarisches Detail" class="secret-trigger p-2 text-stone-600 hover:text-stone-400 transition-colors rounded-full focus:outline-none" title="Chef-Emblem">
+                        <i class="fa-solid fa-hat-chef text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#biografie" class="text-sm uppercase tracking-widest text-stone-300 hover:text-gold-400 transition-colors py-2">Biografie & TV</a>
+                    <a href="#speisekarte" class="text-sm uppercase tracking-widest text-stone-300 hover:text-gold-400 transition-colors py-2">Speisekarten</a>
+                    <a href="#standort" class="text-sm uppercase tracking-widest text-stone-300 hover:text-gold-400 transition-colors py-2">Standort & Tisch</a>
+                    <a href="#galerie" class="text-sm uppercase tracking-widest text-stone-300 hover:text-gold-400 transition-colors py-2">Galerie</a>
+                    <a href="#standort" class="px-5 py-2.5 rounded-full bg-gold-400 hover:bg-gold-300 text-anthracite-950 font-semibold text-xs uppercase tracking-widest transition-all shadow-lg shadow-gold-400/10">
+                        Reservieren
+                    </a>
+                </nav>
+
+                <!-- Mobile Menü Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="p-3 rounded-xl text-stone-300 hover:text-gold-400 hover:bg-anthracite-800 focus:outline-none" aria-label="Menü öffnen">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-anthracite-900 border-b border-stone-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#biografie" class="mobile-link block px-4 py-3 rounded-xl text-sm uppercase tracking-widest text-stone-200 hover:bg-anthracite-800 hover:text-gold-400">Biografie & TV-Karriere</a>
+            <a href="#speisekarte" class="mobile-link block px-4 py-3 rounded-xl text-sm uppercase tracking-widest text-stone-200 hover:bg-anthracite-800 hover:text-gold-400">Speisekarten & Kulinarik</a>
+            <a href="#standort" class="mobile-link block px-4 py-3 rounded-xl text-sm uppercase tracking-widest text-stone-200 hover:bg-anthracite-800 hover:text-gold-400">Restaurantstandorte & Tisch</a>
+            <a href="#galerie" class="mobile-link block px-4 py-3 rounded-xl text-sm uppercase tracking-widest text-stone-200 hover:bg-anthracite-800 hover:text-gold-400">Bildergalerie</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BEREICH ==================== -->
+    <section id="top" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-stone-800/80">
+        <!-- Hintergrundbild mit edlem Dunkel-Gradient -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/121214/d4af37?text=Frank+Rosin+Haute+Cuisine'"
+                 alt="Fine Dining Ambiente" 
+                 class="w-full h-full object-cover object-center opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950 via-anthracite-950/75 to-anthracite-950/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-anthracite-900/90 border border-gold-400/40 text-gold-400 text-xs uppercase tracking-[0.25em] mb-8">
+                <i class="fa-solid fa-star text-[10px]"></i>
+                <span>2 Michelin-Sterne Tradition &bull; Dorsten</span>
+                <i class="fa-solid fa-star text-[10px]"></i>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-stone-100 tracking-tight leading-tight mb-6">
+                Handwerk, Leidenschaft &amp; <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 italic font-normal">ehrliche Spitzenküche</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-stone-300 font-light leading-relaxed mb-10">
+                Willkommen in der kulinarischen Welt von Frank Rosin. Entdecken Sie die Geschichte vom Ruhrgebiets-Jungen zum vielfach ausgezeichneten Sternekoch, stöbern Sie durch saisonale Degustationsmenüs und erleben Sie Gastfreundschaft in Dorsten.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#speisekarte" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-400 hover:bg-gold-300 text-anthracite-950 font-semibold text-sm uppercase tracking-widest transition-all shadow-xl shadow-gold-400/15">
+                    Menüs entdecken
+                </a>
+                <button type="button" onclick="openTopicModal('biografie-deep')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-anthracite-900/90 hover:bg-anthracite-800 text-stone-100 border border-stone-700 hover:border-gold-400/60 font-medium text-sm uppercase tracking-widest transition-all">
+                    Lebenswerk vertiefen
+                </button>
+            </div>
+
+            <!-- Kennzahlen-Leiste -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 pt-10 border-t border-stone-800/80 max-w-4xl mx-auto">
+                <div>
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 block">1966</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 mt-1 block">Geboren in Dorsten</span>
+                </div>
+                <div>
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 block">2 Sterne</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 mt-1 block">Guide Michelin</span>
+                </div>
+                <div>
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 block">2009</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 mt-1 block">Koch des Jahres</span>
+                </div>
+                <div>
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 block">15+ Jahre</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 mt-1 block">TV-Kulinarik &amp; Coaching</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1. BIOGRAFIE & TV-KARRIERE ==================== -->
+    <section id="biografie" class="py-20 sm:py-28 bg-anthracite-900 border-b border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold block mb-2">01 &bull; Persönlichkeit &amp; Werdegang</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100">
+                        Biografie &amp; TV-Karriere<!-- VERSTECKTER TRIGGER 2: Punkt hinter der Überschrift --><button type="button" data-secret-trigger="bio-dot" aria-label="Punkt" class="secret-trigger text-gold-400 hover:text-stone-100 px-1 focus:outline-none cursor-pointer">.</button>
+                    </h2>
+                </div>
+                <button type="button" onclick="openTopicModal('biografie-deep')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-anthracite-800 hover:bg-anthracite-700 border border-gold-400/40 text-gold-300 text-xs uppercase tracking-widest font-medium transition-all self-start md:self-auto">
+                    <span>Komplette Chronik &amp; Auszeichnungen</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Interaktive Tabs innerhalb der Biografie -->
+            <div class="flex flex-wrap gap-2 mb-10" role="tablist">
+                <button type="button" onclick="switchBioTab('wurzeln', this)" class="bio-tab-btn active px-5 py-3 rounded-xl text-xs uppercase tracking-widest font-semibold bg-gold-400 text-anthracite-950 transition-all">
+                    Wurzeln &amp; Dorsten
+                </button>
+                <button type="button" onclick="switchBioTab('sterne', this)" class="bio-tab-btn px-5 py-3 rounded-xl text-xs uppercase tracking-widest font-semibold bg-anthracite-800 text-stone-300 hover:bg-anthracite-700 transition-all">
+                    Sterneküche &amp; Philosophie
+                </button>
+                <button type="button" onclick="switchBioTab('tv', this)" class="bio-tab-btn px-5 py-3 rounded-xl text-xs uppercase tracking-widest font-semibold bg-anthracite-800 text-stone-300 hover:bg-anthracite-700 transition-all">
+                    Rosins Restaurants &amp; The Taste
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Portrait-Karte links -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-stone-800 bg-anthracite-950 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x1000/1a1a1e/d4af37?text=Sternekoch+Portrait'"
+                             alt="Kulinarische Meisterschaft in der Küche" 
+                             class="w-full h-[420px] sm:h-[480px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <p class="font-serif italic text-lg text-gold-300">„Kochen heißt für mich, Respekt vor dem Produkt zu haben und den Menschen mit jedem Teller ein Stück Heimat und Emotion zu schenken.“</p>
+                            <p class="text-xs uppercase tracking-widest text-stone-400 mt-2">— Frank Rosin, Dorsten</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab-Inhalte rechts -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Tab 1: Wurzeln -->
+                    <div id="bio-panel-wurzeln" class="bio-panel bg-anthracite-950/70 border border-stone-800 rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center gap-3 text-gold-400 text-xs uppercase tracking-widest font-semibold">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Vom Ruhrpott in die Weltspitze</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-stone-100">Ein Kind des Ruhrgebiets: Geboren 1966 in Dorsten</h3>
+                        <p class="text-stone-300 leading-relaxed">
+                            Am 17. Juli 1966 wurde Frank Rosin in Dorsten im nördlichen Ruhrgebiet geboren. Aufgewachsen im elterlichen Gastronomiebetrieb – sein Vater betrieb einen Großhandel für Gastronomiebedarf, seine Mutter führte einen Imbiss – lernte er schon früh die Bodenständigkeit und Herzlichkeit der Ruhrgebietsküche kennen.
+                        </p>
+                        <p class="text-stone-300 leading-relaxed">
+                            Seine Kochlehre absolvierte er im renommierten Hotel Monopol in Gelsenkirchen-Buer. Es folgten prägende Wanderjahre in der internationalen Spitzenhotellerie und auf exklusiven Kreuzfahrtschiffen, unter anderem in Kalifornien und Spanien, bevor er 1991 in seine Heimatstadt Dorsten zurückkehrte und sein eigenes Restaurant eröffnete.
+                        </p>
+                        <div class="pt-4 flex flex-wrap gap-3">
+                            <span class="px-3.5 py-1.5 rounded-lg bg-anthracite-800 text-stone-300 text-xs border border-stone-700">1983–1986: Ausbildung Hotel Monopol</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-anthracite-800 text-stone-300 text-xs border border-stone-700">1991: Gründung Restaurant Rosin</span>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Sterne -->
+                    <div id="bio-panel-sterne" class="bio-panel hidden bg-anthracite-950/70 border border-stone-800 rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center gap-3 text-gold-400 text-xs uppercase tracking-widest font-semibold">
+                            <i class="fa-solid fa-award"></i>
+                            <span>Höchste Kulinarische Auszeichnungen</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-stone-100">Zwei Michelin-Sterne &amp; „Koch des Jahres“</h3>
+                        <p class="text-stone-300 leading-relaxed">
+                            Was in Dorsten als ambitioniertes Gourmet-Restaurant begann, entwickelte sich rasch zu einer der ersten Adressen der deutschen Spitzengastronomie. Der Guide Michelin würdigte Rosins kreative, aromenstarke Küche zunächst mit einem Stern und krönte seine Arbeit schließlich mit dem zweiten Michelin-Stern.
+                        </p>
+                        <p class="text-stone-300 leading-relaxed">
+                            Zusätzlich wurde Frank Rosin vom Schlemmer Atlas als „Koch des Jahres“ ausgezeichnet und erhielt höchste Bewertungen im Gault&amp;Millau sowie im Feinschmecker. Seine Handschrift verbindet klassische französische Kochkunst mit modernen Texturen und regionaler Verwurzelung.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button" onclick="openTopicModal('biografie-deep')" class="text-gold-400 hover:text-gold-300 text-sm font-medium inline-flex items-center gap-2">
+                                <span>Alle Auszeichnungen im Detail ansehen</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: TV-Karriere -->
+                    <div id="bio-panel-tv" class="bio-panel hidden bg-anthracite-950/70 border border-stone-800 rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center gap-3 text-gold-400 text-xs uppercase tracking-widest font-semibold">
+                            <i class="fa-solid fa-tv"></i>
+                            <span>Fernseh-Präsenz &amp; Coaching</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-stone-100">„Rosins Restaurants“ &amp; Coach bei „The Taste“</h3>
+                        <p class="text-stone-300 leading-relaxed">
+                            Einem Millionenpublikum wurde Frank Rosin ab 2009 durch das Erfolgsformat <strong class="text-stone-100">„Rosins Restaurants – Ein Sternekoch räumt auf!“</strong> (Kabel Eins) bekannt. Mit direkter Ruhrpott-Art, wirtschaftlichem Sachverstand und kulinarischem Können rettete er unzählige Gastronomiebetriebe vor dem Aus.
+                        </p>
+                        <p class="text-stone-300 leading-relaxed">
+                            Seit 2013 gehört er zudem als leidenschaftlicher Juror und Coach zum festen Stamm der Sat.1-Erfolgsshow <strong class="text-stone-100">„The Taste“</strong>, in der Spitzen- und Hobbyköche die perfekte Geschmackskomposition auf einem einzigen Löffel präsentieren.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button" onclick="openTopicModal('tv-deep')" class="text-gold-400 hover:text-gold-300 text-sm font-medium inline-flex items-center gap-2">
+                                <span>TV-Formate &amp; Bücher im Detail</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. SPEISEKARTEN & KULINARIK ==================== -->
+    <section id="speisekarte" class="py-20 sm:py-28 bg-anthracite-950 border-b border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold block mb-2">02 &bull; Haute Cuisine &amp; Aromen</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100">Speisekarten &amp; Degustation</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="filterMenu('all', this)" class="menu-filter-btn px-4 py-2.5 rounded-xl bg-gold-400 text-anthracite-950 font-semibold text-xs uppercase tracking-widest transition-all">Alle Menüs</button>
+                    <button type="button" onclick="filterMenu('degustation', this)" class="menu-filter-btn px-4 py-2.5 rounded-xl bg-anthracite-800 text-stone-300 hover:bg-anthracite-700 font-medium text-xs uppercase tracking-widest transition-all">Degustation</button>
+                    <button type="button" onclick="filterMenu('vegetarisch', this)" class="menu-filter-btn px-4 py-2.5 rounded-xl bg-anthracite-800 text-stone-300 hover:bg-anthracite-700 font-medium text-xs uppercase tracking-widest transition-all">Grüne Küche</button>
+                </div>
+            </div>
+
+            <!-- Menü-Karten Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Menü 1: Großes Degustationsmenü -->
+                <div data-category="degustation" class="menu-card rounded-2xl bg-anthracite-900 border border-stone-800 hover:border-gold-400/50 p-6 sm:p-8 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 border-b border-stone-800 pb-5 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Signature Experience</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-stone-100 mt-1">Menü „Rosins Weltreise“</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-serif text-2xl font-bold text-gold-400 block">245 €</span>
+                                <span class="text-xs text-stone-400">6 Gänge &bull; Wein +115 €</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm sm:text-base">
+                            <li class="border-b border-stone-800/60 pb-3">
+                                <div class="font-serif text-stone-100 font-semibold">I. Bretonischer Hummer &amp; Yuzu</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Pochiertes Hummermedaillon, Avocado-Creme, gepickelter Rettich und Kaviar-Beurre-Blanc</p>
+                            </li>
+                            <li class="border-b border-stone-800/60 pb-3">
+                                <div class="font-serif text-stone-100 font-semibold">II. Geangelter Steinbutt aus der Nordsee</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Auf der Haut gebraten, Champagner-Velouté, Blattspinat und geröstete Haselnuss</p>
+                            </li>
+                            <li class="border-b border-stone-800/60 pb-3">
+                                <div class="font-serif text-stone-100 font-semibold">III. Japanisches Wagyu A5 &amp; Trüffel</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Kurzgebratenes Entrecôte, Selleriepüree, Périgord-Trüffel und geschmorte Schalotte</p>
+                            </li>
+                            <li class="pb-1">
+                                <div class="font-serif text-stone-100 font-semibold">IV. Valrhona Schokolade &amp; Tonkabohne</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Warmer Schokoladenkern, Blutorangen-Sorbet und karamellisierte Kakaonibs</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-stone-800 flex flex-wrap items-center justify-between gap-4">
+                        <button type="button" onclick="openTopicModal('menu-weltreise')" class="px-5 py-2.5 rounded-xl bg-anthracite-800 hover:bg-anthracite-700 text-gold-300 text-xs uppercase tracking-widest font-semibold transition-all">
+                            Alle 6 Gänge &amp; Weinkarte
+                        </button>
+                        <!-- VERSTECKTER TRIGGER 3: Überraschungs-Gang Button -->
+                        <button type="button" data-secret-trigger="menu-surprise" class="secret-trigger px-4 py-2.5 rounded-xl border border-stone-700/80 hover:border-gold-400/60 text-stone-400 hover:text-gold-300 text-xs uppercase tracking-widest transition-all">
+                            <i class="fa-solid fa-sparkles mr-1.5 text-gold-400/70"></i>Überraschungs-Gang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menü 2: Ruhrpott meets Haute Cuisine / Vegetarisch -->
+                <div data-category="vegetarisch" class="menu-card rounded-2xl bg-anthracite-900 border border-stone-800 hover:border-gold-400/50 p-6 sm:p-8 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 border-b border-stone-800 pb-5 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Saisonal &amp; Botanisch</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-stone-100 mt-1">Menü „Garten &amp; Heimat“</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-serif text-2xl font-bold text-gold-400 block">195 €</span>
+                                <span class="text-xs text-stone-400">5 Gänge &bull; Alkoholfrei +75 €</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm sm:text-base">
+                            <li class="border-b border-stone-800/60 pb-3">
+                                <div class="font-serif text-stone-100 font-semibold">I. Zweierlei von der Münsterländer Bete</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Salzteig-Bete, Ziegenfrischkäse-Mousse, Walnuss-Vinaigrette und Sauerampfer</p>
+                            </li>
+                            <li class="border-b border-stone-800/60 pb-3">
+                                <div class="font-serif text-stone-100 font-semibold">II. Geschmorter Ur-Sellerie &amp; Miso</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Im Ganzen gegart, geräucherte Nussbutter, eingelegte Senfsaat und Kräuteröl</p>
+                            </li>
+                            <li class="border-b border-stone-800/60 pb-3">
+                                <div class="font-serif text-stone-100 font-semibold">III. Steinpilz-Ravioli &amp; alter Parmesan</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Handgemachte Pasta, kräftiger Pilz-Sud, 36 Monate gereifter Parmigiano Reggiano</p>
+                            </li>
+                            <li class="pb-1">
+                                <div class="font-serif text-stone-100 font-semibold">IV. Boskoop-Apfel &amp; Vanille-Brioche</div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Karamellisierte Apfel-Tarte, Tahini-Eis und gerösteter Buchweizen</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-stone-800 flex flex-wrap items-center justify-between gap-4">
+                        <button type="button" onclick="openTopicModal('menu-garten')" class="px-5 py-2.5 rounded-xl bg-anthracite-800 hover:bg-anthracite-700 text-gold-300 text-xs uppercase tracking-widest font-semibold transition-all">
+                            Menü-Details &amp; Allergene
+                        </button>
+                        <span class="text-xs text-stone-400 italic">Auf Wunsch komplett vegan zubereitet</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sommelier & Weinkeller Banner -->
+            <div class="mt-10 rounded-2xl bg-gradient-to-r from-anthracite-900 via-anthracite-800 to-anthracite-900 border border-stone-800 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
+                        <i class="fa-solid fa-wine-glass text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-xl sm:text-2xl text-stone-100">Der Rosin Weinkeller &amp; Sommelier-Empfehlung</h4>
+                        <p class="text-stone-400 text-sm mt-1">Über 450 Positionen aus Deutschland, Frankreich und der Neuen Welt – perfekt abgestimmt auf jeden Gang.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="openTopicModal('weinkeller')" class="w-full md:w-auto px-6 py-3 rounded-xl border border-gold-400/50 text-gold-300 hover:bg-gold-400 hover:text-anthracite-950 font-semibold text-xs uppercase tracking-widest transition-all shrink-0">
+                    Weinkarte einsehen
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. RESTAURANTSTANDORTE & RESERVIERUNG ==================== -->
+    <section id="standort" class="py-20 sm:py-28 bg-anthracite-900 border-b border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold block mb-2">03 &bull; Gastfreundschaft vor Ort</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100">Restaurantstandorte &amp; Reservierung</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Standort-Karten links -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Hauptstandort: Dorsten-Wulfen -->
+                    <div class="rounded-2xl bg-anthracite-950 border border-stone-800 p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-gold-400/15 text-gold-400 text-xs font-semibold uppercase tracking-wider">Stammhaus &amp; Gourmet-Restaurant</span>
+                            <!-- VERSTECKTER TRIGGER 4: Kleines Pin-Icon -->
+                            <button type="button" data-secret-trigger="location-pin" aria-label="Standort-Detail" class="secret-trigger p-2 text-stone-500 hover:text-gold-400 transition-colors">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-serif text-2xl text-stone-100 mb-2">Restaurant Rosin</h3>
+                        <p class="text-stone-400 text-sm mb-6">Hervest-Dorsten / Wulfen &bull; Nordrhein-Westfalen</p>
+                        
+                        <div class="space-y-3 text-sm text-stone-300 border-t border-stone-800 pt-5">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-map-pin text-gold-400 mt-1 w-4"></i>
+                                <span>Hervester Straße 18, 46286 Dorsten-Wulfen</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-clock text-gold-400 mt-1 w-4"></i>
+                                <div>
+                                    <p>Mittwoch – Samstag: 18:30 – 23:30 Uhr</p>
+                                    <p class="text-stone-500 text-xs">Sonntag, Montag &amp; Dienstag: Ruhetag</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-phone text-gold-400 mt-1 w-4"></i>
+                                <span>+49 (0) 2369 / 98 42 70</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-stone-800 flex flex-wrap gap-3">
+                            <button type="button" onclick="openTopicModal('anfahrt-dorsten')" class="px-4 py-2.5 rounded-xl bg-anthracite-800 hover:bg-anthracite-700 text-stone-200 text-xs uppercase tracking-widest font-medium transition-all">
+                                Anfahrt &amp; Parken
+                            </button>
+                            <button type="button" onclick="openTopicModal('gutscheine')" class="px-4 py-2.5 rounded-xl bg-anthracite-800 hover:bg-anthracite-700 text-gold-300 text-xs uppercase tracking-widest font-medium transition-all">
+                                Kulinarische Gutscheine
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zweiter Standort / Event-Location -->
+                    <div class="rounded-2xl bg-anthracite-950 border border-stone-800 p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-stone-800 text-stone-300 text-xs font-semibold uppercase tracking-wider">Kochschule &amp; Events</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-stone-100 mb-2">Rosin Genuss-Manufaktur &amp; Studio</h3>
+                        <p class="text-stone-400 text-sm mb-4">Exklusive Kochkurse, Firmenevents und TV-Produktionen rund um Dorsten und das Ruhrgebiet.</p>
+                        <button type="button" onclick="openTopicModal('kochschule')" class="text-gold-400 hover:text-gold-300 text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2">
+                            <span>Termine &amp; Kurse ansehen</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tischreservierungs-Simulator rechts -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl bg-anthracite-950 border border-gold-400/30 p-6 sm:p-8 shadow-2xl">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-stone-100 mb-2">Tischreservierung</h3>
+                        <p class="text-stone-400 text-sm mb-6">Sichern Sie sich Ihren Platz im Restaurant Rosin in Dorsten.</p>
+
+                        <form id="reservation-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="res-date" class="block text-xs uppercase tracking-wider text-stone-400 mb-2">Datum</label>
+                                    <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl bg-anthracite-900 border border-stone-700 text-stone-100 focus:border-gold-400 focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="res-time" class="block text-xs uppercase tracking-wider text-stone-400 mb-2">Uhrzeit</label>
+                                    <select id="res-time" class="w-full px-4 py-3 rounded-xl bg-anthracite-900 border border-stone-700 text-stone-100 focus:border-gold-400 focus:outline-none text-sm">
+                                        <option value="18:30">18:30 Uhr</option>
+                                        <option value="19:00" selected>19:00 Uhr</option>
+                                        <option value="19:30">19:30 Uhr</option>
+                                        <option value="20:00">20:00 Uhr</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="res-guests" class="block text-xs uppercase tracking-wider text-stone-400 mb-2">Personenanzahl</label>
+                                    <select id="res-guests" class="w-full px-4 py-3 rounded-xl bg-anthracite-900 border border-stone-700 text-stone-100 focus:border-gold-400 focus:outline-none text-sm">
+                                        <option value="2 Personen">2 Personen</option>
+                                        <option value="3 Personen">3 Personen</option>
+                                        <option value="4 Personen">4 Personen</option>
+                                        <option value="6 Personen (Chef's Table)">6 Personen (Chef's Table)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="res-menu" class="block text-xs uppercase tracking-wider text-stone-400 mb-2">Menü-Wunsch</label>
+                                    <select id="res-menu" class="w-full px-4 py-3 rounded-xl bg-anthracite-900 border border-stone-700 text-stone-100 focus:border-gold-400 focus:outline-none text-sm">
+                                        <option value="Rosins Weltreise (6 Gänge)">Rosins Weltreise (6 Gänge)</option>
+                                        <option value="Garten & Heimat (5 Gänge)">Garten &amp; Heimat (5 Gänge)</option>
+                                        <option value="Entscheidung vor Ort">Entscheidung vor Ort</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="res-name" class="block text-xs uppercase tracking-wider text-stone-400 mb-2">Ihr Name &amp; E-Mail</label>
+                                <input type="text" id="res-name" placeholder="Max Mustermann" required class="w-full px-4 py-3 rounded-xl bg-anthracite-900 border border-stone-700 text-stone-100 focus:border-gold-400 focus:outline-none text-sm">
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-anthracite-950 font-bold text-xs uppercase tracking-widest transition-all shadow-lg shadow-gold-400/15">
+                                Verbindlich Tisch anfragen
+                            </button>
+                        </form>
+
+                        <!-- Bestätigungs-Box (statt alert) -->
+                        <div id="reservation-feedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. BILDERGALERIE ==================== -->
+    <section id="galerie" class="py-20 sm:py-28 bg-anthracite-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold block mb-2">04 &bull; Impressionen</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100">Bildergalerie &amp; Atmosphäre</h2>
+                </div>
+                <p class="text-stone-400 text-sm max-w-md">
+                    Einblicke in Teller-Ästhetik, edles Interieur und Momente hinter den Kulissen der Spitzengastronomie.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Galerie-Bild 1 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-anthracite-900 border border-stone-800 h-72">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1a1a1e/d4af37?text=Sternekueche+Teller'"
+                         alt="Fine Dining Hauptgang" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950/90 via-transparent to-transparent flex items-end p-5">
+                        <div>
+                            <span class="text-gold-400 text-[11px] uppercase tracking-widest">Kulinarik</span>
+                            <h3 class="font-serif text-lg text-stone-100">Präzision auf dem Teller</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galerie-Bild 2 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-anthracite-900 border border-stone-800 h-72">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1a1a1e/d4af37?text=Restaurant+Ambiente'"
+                         alt="Restaurant Gastraum" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950/90 via-transparent to-transparent flex items-end p-5">
+                        <div>
+                            <span class="text-gold-400 text-[11px] uppercase tracking-widest">Interieur</span>
+                            <h3 class="font-serif text-lg text-stone-100">Elegantes Ambiente in Dorsten</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galerie-Bild 3 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-anthracite-900 border border-stone-800 h-72">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1a1a1e/d4af37?text=Weinbegleitung'"
+                         alt="Sommelier Weinbegleitung" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950/90 via-transparent to-transparent flex items-end p-5">
+                        <div>
+                            <span class="text-gold-400 text-[11px] uppercase tracking-widest">Sommelier</span>
+                            <h3 class="font-serif text-lg text-stone-100">Edle Tropfen &amp; Aperitifs</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galerie-Bild 4 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-anthracite-900 border border-stone-800 h-72">
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1a1a1e/d4af37?text=Kuechenbrigade'"
+                         alt="Küchenteam bei der Arbeit" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950/90 via-transparent to-transparent flex items-end p-5">
+                        <div>
+                            <span class="text-gold-400 text-[11px] uppercase tracking-widest">Brigade</span>
+                            <h3 class="font-serif text-lg text-stone-100">Teamgeist am Pass</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galerie-Bild 5 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-anthracite-900 border border-stone-800 h-72">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1a1a1e/d4af37?text=Patisserie+Dessert'"
+                         alt="Patisserie Kunstwerk" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950/90 via-transparent to-transparent flex items-end p-5">
+                        <div>
+                            <span class="text-gold-400 text-[11px] uppercase tracking-widest">Pâtisserie</span>
+                            <h3 class="font-serif text-lg text-stone-100">Süßer Abschluss</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galerie-Bild 6 mit verstecktem Trigger 5 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-anthracite-900 border border-stone-800 h-72">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1a1a1e/d4af37?text=Chefs+Table'"
+                         alt="Chef's Table" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-anthracite-950/90 via-transparent to-transparent flex items-end justify-between p-5">
+                        <div>
+                            <span class="text-gold-400 text-[11px] uppercase tracking-widest">Exklusiv</span>
+                            <h3 class="font-serif text-lg text-stone-100">Der Chef's Table</h3>
+                        </div>
+                        <!-- VERSTECKTER TRIGGER 5: Unauffälliges Kamera/Fokus-Icon in der Galerie-Ecke -->
+                        <button type="button" data-secret-trigger="gallery-lens" aria-label="Exklusivansicht" class="secret-trigger p-2.5 rounded-full bg-anthracite-950/70 text-stone-400 hover:text-gold-400 transition-colors">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-anthracite-900 border-t border-stone-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="font-serif text-lg font-semibold text-stone-100">FRANK ROSIN</span>
+                    <span class="text-stone-600">&bull;</span>
+                    <span class="text-xs text-stone-400">Kulinarik &amp; Welt &bull; Dorsten</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-stone-400">
+                    <button type="button" onclick="openTopicModal('biografie-deep')" class="hover:text-gold-400 transition-colors">Biografie</button>
+                    <button type="button" onclick="openTopicModal('menu-weltreise')" class="hover:text-gold-400 transition-colors">Degustation</button>
+                    <button type="button" onclick="openTopicModal('anfahrt-dorsten')" class="hover:text-gold-400 transition-colors">Anfahrt</button>
+                    <span>&copy; 2026 Frank Rosin Kulinarik</span>
+                    <!-- VERSTECKTER TRIGGER 6: Kleines Stern-Icon in der Fußzeile -->
+                    <button type="button" data-secret-trigger="footer-star" aria-label="Gourmet Stern" class="secret-trigger p-2 text-stone-600 hover:text-gold-400 transition-colors focus:outline-none">
+                        <i class="fa-solid fa-star text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== THEMEN-VERTIEFUNGS-MODAL ==================== -->
+    <div id="topic-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-anthracite-900 border border-gold-400/40 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeTopicModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-anthracite-800 hover:bg-anthracite-700 text-stone-300 hover:text-gold-400 flex items-center justify-center transition-colors" aria-label="Schließen">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="topic-modal-content" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== FULLSCREEN-ÜBERRASCHUNGS-OVERLAY (100vw x 100vh) ==================== -->
+    <div id="secret-fullscreen-overlay" class="hidden fixed inset-0 z-[100] w-screen h-screen bg-black flex items-center justify-center overflow-hidden">
+        <!-- Schließen-Button oben rechts -->
+        <button id="close-secret-overlay" type="button" class="fixed top-5 right-5 z-[110] px-5 py-3 rounded-full bg-anthracite-950/85 hover:bg-gold-400 text-stone-100 hover:text-anthracite-950 border border-gold-400/60 font-semibold text-xs uppercase tracking-widest shadow-2xl backdrop-blur-md transition-all flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-xmark text-base"></i>
+            <span>Schließen (ESC)</span>
+        </button>
+
+        <!-- Bild in maximaler Bildschirmgröße (100vw x 100vh) -->
+        <img src="IMG_0297 161.jpeg" 
+             onerror="this.src='https://placehold.co/1920x1080/121214/d4af37?text=IMG_0297+161.jpeg'"
+             alt="Frank Rosin Fullscreen" 
+             class="w-screen h-screen object-contain sm:object-cover select-none">
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIK ==================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Biografie-Tabs Umschaltung
+        function switchBioTab(tabKey, clickedBtn) {
+            document.querySelectorAll('.bio-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById('bio-panel-' + tabKey).classList.remove('hidden');
+
+            document.querySelectorAll('.bio-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gold-400', 'text-anthracite-950');
+                btn.classList.add('bg-anthracite-800', 'text-stone-300');
+            });
+            clickedBtn.classList.remove('bg-anthracite-800', 'text-stone-300');
+            clickedBtn.classList.add('bg-gold-400', 'text-anthracite-950');
+        }
+
+        // 3. Speisekarten-Filter
+        function filterMenu(category, clickedBtn) {
+            document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-gold-400', 'text-anthracite-950', 'font-semibold');
+                btn.classList.add('bg-anthracite-800', 'text-stone-300', 'font-medium');
+            });
+            clickedBtn.classList.remove('bg-anthracite-800', 'text-stone-300', 'font-medium');
+            clickedBtn.classList.add('bg-gold-400', 'text-anthracite-950', 'font-semibold');
+
+            document.querySelectorAll('.menu-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. Tischreservierungs-Simulator
+        const resDateInput = document.getElementById('res-date');
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        resDateInput.value = tomorrow.toISOString().split('T')[0];
+
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+            const menu = document.getElementById('res-menu').value;
+
+            const feedbackBox = document.getElementById('reservation-feedback');
+            feedbackBox.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5"></i>
+                    <div>
+                        <strong class="block text-emerald-100">Vielen Dank, ${name}!</strong>
+                        <p class="mt-1 text-xs sm:text-sm">Ihre Reservierungsanfrage für <strong>${guests}</strong> am <strong>${date} um ${time} Uhr</strong> (${menu}) im Restaurant Rosin (Dorsten) ist eingegangen.</p>
+                    </div>
+                </div>
+            `;
+            feedbackBox.classList.remove('hidden');
+        });
+
+        // 5. Themen-Vertiefungs-Modal Daten & Steuerung
+        const topicData = {
+            'biografie-deep': {
+                tag: 'Chronik & Meilensteine',
+                title: 'Das Lebenswerk von Frank Rosin',
+                body: `
+                    <p class="text-stone-300 leading-relaxed">Frank Rosin steht wie kaum ein anderer deutscher Koch für die Verbindung aus höchster Sterneküche und authentischer Bodenständigkeit des Ruhrgebiets.</p>
+                    <div class="space-y-3 mt-4 border-l-2 border-gold-400 pl-4">
+                        <div>
+                            <span class="text-gold-400 text-xs font-bold">1966 – 1986</span>
+                            <p class="text-sm text-stone-200">Geboren in Dorsten. Ausbildung zum Koch im Hotel Monopol in Gelsenkirchen-Buer.</p>
+                        </div>
+                        <div>
+                            <span class="text-gold-400 text-xs font-bold">1986 – 1990</span>
+                            <p class="text-sm text-stone-200">Internationale Stationen in Kalifornien, Spanien und auf dem Luxus-Kreuzfahrtschiff Sea Goddess.</p>
+                        </div>
+                        <div>
+                            <span class="text-gold-400 text-xs font-bold">1991</span>
+                            <p class="text-sm text-stone-200">Eröffnung des eigenen Restaurants in Dorsten-Wulfen im Alter von nur 24 Jahren.</p>
+                        </div>
+                        <div>
+                            <span class="text-gold-400 text-xs font-bold">2009 &amp; 2011</span>
+                            <p class="text-sm text-stone-200">Auszeichnung als „Koch des Jahres“ (Schlemmer Atlas) sowie Verleihung des 2. Michelin-Sterns.</p>
+                        </div>
+                    </div>
+                `
+            },
+            'tv-deep': {
+                tag: 'Medien & Publikationen',
+                title: 'TV-Formate & Kochbücher',
+                body: `
+                    <p class="text-stone-300 leading-relaxed">Neben seiner Arbeit am Herd in Dorsten prägt Frank Rosin die deutsche Kochlandschaft im Fernsehen und als Autor zahlreicher Bestseller:</p>
+                    <ul class="space-y-3 mt-4 text-sm text-stone-300">
+                        <li class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">Rosins Restaurants (seit 2009):</strong> Über 150 Folgen Coaching, Küchen-Analysen und Neueröffnungen in ganz Deutschland.</li>
+                        <li class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">The Taste (seit 2013):</strong> Langjähriger Coach und mehrfacher Sieger-Mentor bei Sat.1.</li>
+                        <li class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">Bücher:</strong> „Neue deutsche Küche“, „Modern German“, „Ehrlich wie ich“ und „Rosins Welt“.</li>
+                    </ul>
+                `
+            },
+            'menu-weltreise': {
+                tag: 'Komplettes 6-Gang-Menü',
+                title: 'Degustation „Rosins Weltreise“',
+                body: `
+                    <p class="text-stone-400 text-sm mb-4">Inklusive Amuse-Bouche aus der Küche, hausgebackenem Sauerteigbrot mit gesalzener Fassbutter und Petit Fours zum Espresso.</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">1. Gang:</strong> Bretonischer Hummer, Yuzu-Gel, Avocado &amp; Imperial-Kaviar</div>
+                        <div class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">2. Gang:</strong> Gebratene Gänseleber-Terrine, Gewürztraminer-Gelee &amp; Brioche</div>
+                        <div class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">3. Gang:</strong> Geangelter Nordsee-Steinbutt, Champagner-Velouté &amp; Blattspinat</div>
+                        <div class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">4. Gang:</strong> Sorbet von der Bergamotte mit Rosmarin-Schaum</div>
+                        <div class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">5. Gang:</strong> Japanisches Wagyu A5, Selleriepüree &amp; schwarzer Périgord-Trüffel</div>
+                        <div class="p-3 rounded-xl bg-anthracite-950 border border-stone-800"><strong class="text-gold-300">6. Gang:</strong> Valrhona Grand Cru Schokolade, Tonkabohne &amp; Blutorange</div>
+                    </div>
+                `
+            },
+            'menu-garten': {
+                tag: 'Botanische Spitzenküche',
+                title: 'Menü „Garten & Heimat“ – Details',
+                body: `
+                    <p class="text-stone-300 text-sm leading-relaxed">Alle Gemüse- und Kräutersorten stammen von ausgewählten Bio-Höfen aus dem Münsterland und dem Niederrhein. Unser Küchenteam passt das Menü gerne individuell an Unverträglichkeiten an.</p>
+                    <div class="mt-4 p-4 rounded-xl bg-anthracite-950 border border-stone-800 text-sm text-stone-300">
+                        <p><strong class="text-gold-400">Alkoholfreie Begleitung (75 €):</strong> Hausgemachte Fermente, kaltgepresste Verjus-Cuvées, Kräuter-Infusionen und Tee-Extrakte.</p>
+                    </div>
+                `
+            },
+            'weinkeller': {
+                tag: 'Sommelier-Auswahl',
+                title: 'Auszug aus der Weinkarte',
+                body: `
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center p-3 rounded-xl bg-anthracite-950 border border-stone-800">
+                            <div><strong class="text-stone-100 block">2021 Riesling Großes Gewächs „Morstein“</strong><span class="text-xs text-stone-400">Weingut Wittmann &bull; Rheinhessen</span></div>
+                            <span class="text-gold-400 font-serif font-bold">145 €</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-xl bg-anthracite-950 border border-stone-800">
+                            <div><strong class="text-stone-100 block">2018 Meursault 1er Cru „Charmes“</strong><span class="text-xs text-stone-400">Burgund &bull; Frankreich</span></div>
+                            <span class="text-gold-400 font-serif font-bold">260 €</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-xl bg-anthracite-950 border border-stone-800">
+                            <div><strong class="text-stone-100 block">2016 Château Lynch-Bages (5ème Cru)</strong><span class="text-xs text-stone-400">Pauillac &bull; Bordeaux</span></div>
+                            <span class="text-gold-400 font-serif font-bold">340 €</span>
+                        </div>
+                    </div>
+                `
+            },
+            'anfahrt-dorsten': {
+                tag: 'Anreise & Service',
+                title: 'Anfahrt zum Restaurant Rosin',
+                body: `
+                    <p class="text-stone-300 text-sm leading-relaxed">Das Restaurant befindet sich in Dorsten-Wulfen (Hervester Straße 18, 46286 Dorsten) und ist sowohl über die A31 (Ausfahrt Dorsten/Schermbeck) als auch über die A52 bequem erreichbar.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-stone-300">
+                        <li><i class="fa-solid fa-car text-gold-400 mr-2"></i>Eigene kostenfreie Gäste-Parkplätze direkt am Haus inkl. E-Ladesäulen.</li>
+                        <li><i class="fa-solid fa-train text-gold-400 mr-2"></i>Bahnhof Wulfen (Westf.) ist ca. 5 Fahrminuten entfernt.</li>
+                    </ul>
+                `
+            },
+            'gutscheine': {
+                tag: 'Geschenkidee',
+                title: 'Kulinarische Gutscheine verschenken',
+                body: `
+                    <p class="text-stone-300 text-sm leading-relaxed">Verschenken Sie unvergessliche Genussmomente in Dorsten. Unsere edel geprägten Geschenkgutscheine sind für einzelne Menüs (ab 195 €) oder als frei wählbarer Wertgutschein erhältlich.</p>
+                `
+            },
+            'kochschule': {
+                tag: 'Kochen mit den Profis',
+                title: 'Rosin Genuss-Manufaktur & Kochkurse',
+                body: `
+                    <p class="text-stone-300 text-sm leading-relaxed">Lernen Sie die Geheimnisse perfekter Saucen, Garpunkte und Aromen-Kombinationen. In kleinen Gruppen von maximal 12 Teilnehmern kochen Sie gemeinsam ein 4-Gang-Menü inklusive Weinbegleitung.</p>
+                `
+            }
+        };
+
+        function openTopicModal(key) {
+            const data = topicData[key];
+            if (!data) return;
+            document.getElementById('topic-modal-content').innerHTML = `
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold block">${data.tag}</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100">${data.title}</h3>
+                <div class="pt-2">${data.body}</div>
+            `;
+            document.getElementById('topic-modal').classList.remove('hidden');
+        }
+
+        function closeTopicModal() {
+            document.getElementById('topic-modal').classList.add('hidden');
+        }
+
+        document.getElementById('topic-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeTopicModal();
+        });
+
+        // 6. ZUFÄLLIGE VERSTECKTE FULLSCREEN-TRIGGER LOGIK
+        const secretOverlay = document.getElementById('secret-fullscreen-overlay');
+        const closeSecretBtn = document.getElementById('close-secret-overlay');
+        const allSecretTriggers = Array.from(document.querySelectorAll('.secret-trigger'));
+
+        function openSecretFullscreen() {
+            secretOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSecretFullscreen() {
+            secretOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Bei jedem Seitenaufruf per Zufallsgenerator auswählen, welche versteckten Knöpfe aktiv sind (mind. 2 bis 4 aktive Trigger)
+        (function initRandomSecretTriggers() {
+            if (allSecretTriggers.length === 0) return;
+
+            // Array zufällig mischen (Fisher-Yates Shuffle)
+            const shuffled = [...allSecretTriggers];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+
+            // Zufällige Anzahl aktiver Trigger bestimmen (zwischen 2 und 4)
+            const activeCount = Math.floor(Math.random() * 3) + 2;
+            const activeTriggers = shuffled.slice(0, activeCount);
+
+            activeTriggers.forEach(triggerEl => {
+                triggerEl.dataset.isSecretActive = 'true';
+                triggerEl.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openSecretFullscreen();
+                });
+            });
+
+            // Nicht ausgewählte Trigger verhalten sich bei Klick unauffällig (z.B. dezenter Hinweis oder sanftes Scrollen)
+            shuffled.slice(activeCount).forEach(inactiveEl => {
+                inactiveEl.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openTopicModal('menu-weltreise');
+                });
+            });
+        })();
+
+        // Schließen des Fullscreen-Overlays per Button, Klick auf Bild/Hintergrund oder Escape-Taste
+        closeSecretBtn.addEventListener('click', closeSecretFullscreen);
+        secretOverlay.addEventListener('click', (e) => {
+            if (e.target === secretOverlay || e.target.tagName === 'IMG') {
+                closeSecretFullscreen();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!secretOverlay.classList.contains('hidden')) {
+                    closeSecretFullscreen();
+                }
+                if (!document.getElementById('topic-modal').classList.contains('hidden')) {
+                    closeTopicModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
